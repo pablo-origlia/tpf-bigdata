@@ -1,0 +1,43 @@
+name: tpf-bigdata
+
+x-app: &app
+  build: .
+  image: tpf-bigdata:latest
+  env_file: .env
+  volumes:
+    - ./data:/data
+    - ./src:/app/src
+    - ./notebooks:/app/notebooks
+    - ./outputs:/app/outputs
+
+services:
+  spark-master:
+    <<: *app
+    container_name: spark-master
+    command: >
+      spark-class org.apache.spark.deploy.master.Master
+      --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "8080:8080"   # UI del Master
+
+  spark-worker:
+    <<: *app
+    command: >
+      spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --webui-port 8081
+    depends_on:
+      - spark-master
+    deploy:
+      replicas: ${WORKERS:-2}
+
+  jupyter:
+    <<: *app
+    container_name: jupyter
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+      --notebook-dir=/app/notebooks
+    ports:
+      - "8888:8888"   # JupyterLab
+      - "4040:4040"   # Spark UI de la aplicación en ejecución
+    depends_on:
+      - spark-master
