@@ -1,0 +1,379 @@
+======================================================================
+ENTORNO
+Spark version: 3.5.3
+Master: spark://spark-master:7077
+Paralelismo por defecto: 2
+Carpeta de datos: /data/raw
+Archivos CSV encontrados: 2
+
+======================================================================
+ARCHIVO: /data/raw/Database to calculate popularity.csv
+Tamaño (MB): 1455.38
+--- Primeras 3 líneas crudas ---
+,country,date,position,uri,track,title,artist
+0,Global,05/11/2020,1.0,https://open.spotify.com/track/47EiUVwUp4C9fGccaPuUCS," Dakiti , Bad Bunny, Jhay Cortez ", Dakiti ," Bad Bunny, Jhay Cortez "
+1,Global,05/11/2020,2.0,https://open.spotify.com/track/35mvY5S1H3J2QZyna3TFe0," positions , Ariana Grande ", positions , Ariana Grande
+
+Filas: 9,807,001   |   Columnas: 8
+Tiempo de lectura + conteo: 8.4 s
+
+--- Esquema ---
+  _c0                          int
+  country                      string
+  date                         string
+  position                     double
+  uri                          string
+  track                        string
+  title                        string
+  artist                       string
+
+--- Muestra (5 filas) ---
+   _c0 country        date  position                       uri                     track        title                    artist
+0    0  Global  05/11/2020       1.0  https://open.spotify....   Dakiti , Bad Bunny, ...      Dakiti    Bad Bunny, Jhay Cortez 
+1    1  Global  05/11/2020       2.0  https://open.spotify....   positions , Ariana G...   positions             Ariana Grande 
+2    2  Global  05/11/2020       3.0  https://open.spotify....         Mood  , 24kGoldn        Mood                   24kGoldn 
+3    3  Global  05/11/2020       4.0  https://open.spotify....   Lemonade  , Internet...   Lemonade             Internet Money 
+4    4  Global  05/11/2020       5.0  https://open.spotify....   Lonely  , Justin Bie...     Lonely              Justin Bieber 
+
+--- Nulos y valores distintos (aprox.)  [5.4 s] ---
+  columna                             nulos   % nulos    distintos
+  _c0                                     0      0.0%    9,692,712
+  country                                 1      0.0%           33
+  date                                    1      0.0%        1,445
+  position                                1      0.0%          186
+  uri                                     1      0.0%       66,067
+  track                                   1      0.0%       58,172
+  title                                  36      0.0%       53,178
+  artist                             15,642      0.2%       21,190
+
+Rango de 'date': 01/01/2017  ->  31/12/2019
+
+======================================================================
+ARCHIVO: /data/raw/Final database.csv
+Tamaño (MB): 107.36
+--- Primeras 3 líneas crudas ---
+Country,Uri,Popularity,Title,Artist,Album/Single,Genre,Artist_followers,Explicit,Album,Release_date,Track_number,Tracks_in_album,danceability,energy,key,loudness,mode,speechiness,acoustics,instrumentalness,liveliness,valence,tempo,duration_ms,time_signature,Genre_new,Days_since_release,Released_afte
+Global,https://open.spotify.com/track/6FyRXC8tJUh863JCkyWqtk,31833.95,adan y eva,Paulo Londra,single,argentine hip hop,11427104.0,False,Adan y Eva,2018-11-05,1,1,0.767,0.7090000000000001,1,-4.47,1,0.336,0.32299999999999995,0.0,0.0676,0.72,171.993,258639,4,hip hop,740.0,1.0,1,0,0,0,1,0,0,0,0,0,0,1,0,
+USA,https://open.spotify.com/track/6FyRXC8tJUh863JCkyWqtk,8.0,adan y eva,Paulo Londra,single,argentine hip hop,11427104.0,False,Adan y Eva,2018-11-05,1,1,0.767,0.7090000000000001,1,-4.47,1,0.336,0.32299999999999995,0.0,0.0676,0.72,171.993,258639,4,hip hop,740.0,1.0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,
+
+Filas: 170,633   |   Columnas: 151
+Tiempo de lectura + conteo: 0.9 s
+
+--- Esquema ---
+  Country0                     string
+  Uri                          string
+  Popularity                   double
+  Title                        string
+  Artist                       string
+  Album/Single                 string
+  Genre                        string
+  Artist_followers             string
+  Explicit                     string
+  Album9                       string
+  Release_date                 string
+  Track_number                 string
+  Tracks_in_album              string
+  danceability                 string
+  energy                       string
+  key                          string
+  loudness                     string
+  mode                         string
+  speechiness                  string
+  acoustics                    string
+  instrumentalness             string
+  liveliness                   string
+  valence                      string
+  tempo                        string
+  duration_ms                  string
+  time_signature               string
+  Genre_new                    string
+  Days_since_release           string
+  Released_after_2017          double
+  Explicit_false               double
+  Explicit_true                int
+  album31                      int
+  compilation                  int
+  single                       int
+  bolero                       int
+  boy band                     int
+  country36                    int
+  dance/electronic             int
+  else                         int
+  funk                         int
+  hip hop                      int
+  house                        int
+  indie                        int
+  jazz                         int
+  k-pop                        int
+  latin                        int
+  metal                        int
+  opm                          int
+  pop                          int
+  r&b/soul                     int
+  rap                          int
+  reggae                       int
+  reggaeton                    int
+  rock                         int
+  trap                         int
+  syuzhet_norm                 double
+  bing_norm                    double
+  afinn_norm                   double
+  nrc_norm                     double
+  syuzhet                      double
+  bing                         double
+  afinn                        double
+  nrc                          double
+  anger                        double
+  anticipation                 double
+  disgust                      double
+  fear                         double
+  joy                          double
+  sadness                      double
+  surprise                     double
+  trust                        double
+  negative                     double
+  positive                     double
+  n_words                      double
+  anger_norm                   double
+  anticipation_norm            double
+  disgust_norm                 double
+  fear_norm                    double
+  joy_norm                     double
+  sadness_norm                 double
+  surprise_norm                double
+  trust_norm                   double
+  negative_norm                double
+  positive_norm                double
+  anger_norm2                  double
+  anticipation_norm2           double
+  disgust_norm2                double
+  fear_norm2                   double
+  joy_norm2                    double
+  sadness_norm2                double
+  surprise_norm2               double
+  trust_norm2                  double
+  negative_norm2               double
+  positive_norm2               double
+  negative_bog_jr              double
+  positive_bog_jr              double
+  Bayes                        double
+  Negative_Bayes               double
+  Neutral_Bayes                double
+  Positive_Bayes               double
+  LDA_Topic                    string
+  Celebrate                    string
+  Desire                       double
+  Explore                      double
+  Fun                          double
+  Hope                         double
+  Love                         double
+  Nostalgia                    double
+  Thug                         double
+  bing_norm_negative           double
+  bing_norm_neutral            int
+  bing_norm_positive           int
+  Argentina                    int
+  Australia                    int
+  Austria                      int
+  Belgium                      int
+  Brazil                       int
+  Canada                       int
+  Chile                        int
+  Colombia                     int
+  Costa Rica                   int
+  Denmark                      int
+  Ecuador                      int
+  Finland                      int
+  France                       int
+  Germany                      int
+  Global                       int
+  Indonesia                    int
+  Ireland                      int
+  Italy                        int
+  Malaysia                     int
+  Mexico                       int
+  Netherlands                  int
+  New Zealand                  int
+  Norway                       int
+  Peru                         int
+  Philippines                  int
+  Poland                       int
+  Portugal                     int
+  Singapore                    int
+  Spain                        int
+  Sweden                       int
+  Switzerland                  int
+  Taiwan                       int
+  Turkey                       int
+  UK                           int
+  USA                          int
+  Popu_max                     int
+  Top10_dummy                  double
+  Top50_dummy                  double
+  Cluster                      string
+
+--- Muestra (5 filas) ---
+      Country0                       Uri  Popularity       Title        Artist Album/Single              Genre Artist_followers Explicit      Album9 Release_date Track_number Tracks_in_album danceability              energy key loudness mode speechiness            acoustics instrumentalness liveliness valence    tempo duration_ms time_signature Genre_new Days_since_release  Released_after_2017  Explicit_false  Explicit_true  album31  compilation  single  bolero  boy band  country36  dance/electronic  else  funk  hip hop  house  indie  jazz  k-pop  latin  metal  opm  pop  r&b/soul  rap  reggae  reggaeton  rock  trap  syuzhet_norm  bing_norm  afinn_norm  nrc_norm  syuzhet  bing  afinn  nrc  anger  anticipation  disgust  fear  joy  sadness  surprise  trust  negative  positive  n_words  anger_norm  anticipation_norm  disgust_norm  fear_norm  joy_norm  sadness_norm  surprise_norm  trust_norm  negative_norm  positive_norm  anger_norm2  anticipation_norm2  disgust_norm2  fear_norm2  joy_norm2  sadness_norm2  surprise_norm2  trust_norm2  negative_norm2  positive_norm2  negative_bog_jr  positive_bog_jr  Bayes  Negative_Bayes  Neutral_Bayes  Positive_Bayes LDA_Topic Celebrate  Desire  Explore  Fun  Hope  Love  Nostalgia  Thug  bing_norm_negative  bing_norm_neutral  bing_norm_positive  Argentina  Australia  Austria  Belgium  Brazil  Canada  Chile  Colombia  Costa Rica  Denmark  Ecuador  Finland  France  Germany  Global  Indonesia  Ireland  Italy  Malaysia  Mexico  Netherlands  New Zealand  Norway  Peru  Philippines  Poland  Portugal  Singapore  Spain  Sweden  Switzerland  Taiwan  Turkey  UK  USA  Popu_max  Top10_dummy  Top50_dummy                   Cluster
+0       Global  https://open.spotify....    31833.95  adan y eva  Paulo Londra       single  argentine hip hop       11427104.0    False  Adan y Eva   2018-11-05            1               1        0.767  0.7090000000000001   1    -4.47    1       0.336  0.32299999999999995              0.0     0.0676    0.72  171.993      258639              4   hip hop              740.0                  1.0             1.0              0        0            0       1       0         0          0                 0     0     0        1      0      0     0      0      0      0    0    0         0    0       0          0     0     0           NaN        NaN         NaN       NaN      NaN   NaN    NaN  NaN    NaN           NaN      NaN   NaN  NaN      NaN       NaN    NaN       NaN       NaN      NaN         NaN                NaN           NaN        NaN       NaN           NaN            NaN         NaN            NaN            NaN          NaN                 NaN            NaN         NaN        NaN            NaN             NaN          NaN             NaN             NaN              NaN              NaN    NaN             NaN            NaN             NaN      None      None     NaN      NaN  NaN   NaN   NaN        NaN   NaN                 0.0                  0                   0          0          0        0        0       0       0      0         0           0        0        0        0       0        0       1          0        0      0         0       0            0            0       0     0            0       0         0          0      0       0            0       0       0   0    0        10          1.0          1.0                    global
+1          USA  https://open.spotify....        8.00  adan y eva  Paulo Londra       single  argentine hip hop       11427104.0    False  Adan y Eva   2018-11-05            1               1        0.767  0.7090000000000001   1    -4.47    1       0.336  0.32299999999999995              0.0     0.0676    0.72  171.993      258639              4   hip hop              740.0                  1.0             1.0              0        0            0       1       0         0          0                 0     0     0        1      0      0     0      0      0      0    0    0         0    0       0          0     0     0           NaN        NaN         NaN       NaN      NaN   NaN    NaN  NaN    NaN           NaN      NaN   NaN  NaN      NaN       NaN    NaN       NaN       NaN      NaN         NaN                NaN           NaN        NaN       NaN           NaN            NaN         NaN            NaN            NaN          NaN                 NaN            NaN         NaN        NaN            NaN             NaN          NaN             NaN             NaN              NaN              NaN    NaN             NaN            NaN             NaN      None      None     NaN      NaN  NaN   NaN   NaN        NaN   NaN                 0.0                  0                   0          0          0        0        0       0       0      0         0           0        0        0        0       0        0       0          0        0      0         0       0            0            0       0     0            0       0         0          0      0       0            0       0       0   0    1       191          0.0          0.0  english speaking and ...
+2    Argentina  https://open.spotify....    76924.40  adan y eva  Paulo Londra       single  argentine hip hop       11427104.0    False  Adan y Eva   2018-11-05            1               1        0.767  0.7090000000000001   1    -4.47    1       0.336  0.32299999999999995              0.0     0.0676    0.72  171.993      258639              4   hip hop              740.0                  1.0             1.0              0        0            0       1       0         0          0                 0     0     0        1      0      0     0      0      0      0    0    0         0    0       0          0     0     0           NaN        NaN         NaN       NaN      NaN   NaN    NaN  NaN    NaN           NaN      NaN   NaN  NaN      NaN       NaN    NaN       NaN       NaN      NaN         NaN                NaN           NaN        NaN       NaN           NaN            NaN         NaN            NaN            NaN          NaN                 NaN            NaN         NaN        NaN            NaN             NaN          NaN             NaN             NaN              NaN              NaN    NaN             NaN            NaN             NaN      None      None     NaN      NaN  NaN   NaN   NaN        NaN   NaN                 0.0                  0                   0          1          0        0        0       0       0      0         0           0        0        0        0       0        0       0          0        0      0         0       0            0            0       0     0            0       0         0          0      0       0            0       0       0   0    0         1          1.0          1.0          spanish speaking
+3      Belgium  https://open.spotify....      849.60  adan y eva  Paulo Londra       single  argentine hip hop       11427104.0    False  Adan y Eva   2018-11-05            1               1        0.767  0.7090000000000001   1    -4.47    1       0.336  0.32299999999999995              0.0     0.0676    0.72  171.993      258639              4   hip hop              740.0                  1.0             1.0              0        0            0       1       0         0          0                 0     0     0        1      0      0     0      0      0      0    0    0         0    0       0          0     0     0           NaN        NaN         NaN       NaN      NaN   NaN    NaN  NaN    NaN           NaN      NaN   NaN  NaN      NaN       NaN    NaN       NaN       NaN      NaN         NaN                NaN           NaN        NaN       NaN           NaN            NaN         NaN            NaN            NaN          NaN                 NaN            NaN         NaN        NaN            NaN             NaN          NaN             NaN             NaN              NaN              NaN    NaN             NaN            NaN             NaN      None      None     NaN      NaN  NaN   NaN   NaN        NaN   NaN                 0.0                  0                   0          0          0        0        1       0       0      0         0           0        0        0        0       0        0       0          0        0      0         0       0            0            0       0     0            0       0         0          0      0       0            0       0       0   0    0       126          0.0          0.0  english speaking and ...
+4  Switzerland  https://open.spotify....    20739.10  adan y eva  Paulo Londra       single  argentine hip hop       11427104.0    False  Adan y Eva   2018-11-05            1               1        0.767  0.7090000000000001   1    -4.47    1       0.336  0.32299999999999995              0.0     0.0676    0.72  171.993      258639              4   hip hop              740.0                  1.0             1.0              0        0            0       1       0         0          0                 0     0     0        1      0      0     0      0      0      0    0    0         0    0       0          0     0     0           NaN        NaN         NaN       NaN      NaN   NaN    NaN  NaN    NaN           NaN      NaN   NaN  NaN      NaN       NaN    NaN       NaN       NaN      NaN         NaN                NaN           NaN        NaN       NaN           NaN            NaN         NaN            NaN            NaN          NaN                 NaN            NaN         NaN        NaN            NaN             NaN          NaN             NaN             NaN              NaN              NaN    NaN             NaN            NaN             NaN      None      None     NaN      NaN  NaN   NaN   NaN        NaN   NaN                 0.0                  0                   0          0          0        0        0       0       0      0         0           0        0        0        0       0        0       0          0        0      0         0       0            0            0       0     0            0       0         0          0      0       0            1       0       0   0    0        21          0.0          1.0  english speaking and ...
+
+--- Nulos y valores distintos (aprox.)  [3.2 s] ---
+  columna                             nulos   % nulos    distintos
+  Country0                                0      0.0%           33
+  Uri                                     0      0.0%       62,470
+  Popularity                              0      0.0%       85,600
+  Title                                   0      0.0%       43,245
+  Artist                                  0      0.0%       27,372
+  Album/Single                            0      0.0%            4
+  Genre                                   0      0.0%        1,115
+  Artist_followers                       41      0.0%       12,314
+  Explicit                                0      0.0%            3
+  Album9                                  0      0.0%       33,096
+  Release_date                            0      0.0%        4,261
+  Track_number                            0      0.0%           60
+  Tracks_in_album                         0      0.0%           92
+  danceability                            0      0.0%        1,106
+  energy                                  0      0.0%        1,390
+  key                                     0      0.0%           22
+  loudness                                0      0.0%       13,204
+  mode                                    0      0.0%           12
+  speechiness                             0      0.0%        1,646
+  acoustics                               0      0.0%        3,719
+  instrumentalness                        0      0.0%        4,980
+  liveliness                              0      0.0%        1,850
+  valence                                 0      0.0%        1,738
+  tempo                                   0      0.0%       32,810
+  duration_ms                             0      0.0%       37,670
+  time_signature                          0      0.0%           15
+  Genre_new                               0      0.0%           22
+  Days_since_release                  3,222      1.9%        4,382
+  Released_after_2017                 3,222      1.9%            7
+  Explicit_false                          0      0.0%            2
+  Explicit_true                           0      0.0%            2
+  album31                                 0      0.0%            2
+  compilation                             0      0.0%            2
+  single                                  0      0.0%            2
+  bolero                                  0      0.0%            2
+  boy band                                0      0.0%            2
+  country36                               0      0.0%            2
+  dance/electronic                        0      0.0%            2
+  else                                    0      0.0%            2
+  funk                                    0      0.0%            2
+  hip hop                                 0      0.0%            2
+  house                                   0      0.0%            2
+  indie                                   0      0.0%            2
+  jazz                                    0      0.0%            2
+  k-pop                                   0      0.0%            2
+  latin                                   0      0.0%            2
+  metal                                   0      0.0%            2
+  opm                                     0      0.0%            2
+  pop                                     0      0.0%            2
+  r&b/soul                                0      0.0%            2
+  rap                                     0      0.0%            2
+  reggae                                  0      0.0%            2
+  reggaeton                               0      0.0%            2
+  rock                                    0      0.0%            2
+  trap                                    0      0.0%            2
+  syuzhet_norm                       98,759     57.9%            3
+  bing_norm                          98,767     57.9%            3
+  afinn_norm                         98,767     57.9%            3
+  nrc_norm                           98,767     57.9%            3
+  syuzhet                            98,767     57.9%          449
+  bing                               98,767     57.9%           39
+  afinn                              98,767     57.9%           75
+  nrc                                98,767     57.9%           35
+  anger                              98,767     57.9%           25
+  anticipation                       98,767     57.9%           22
+  disgust                            98,767     57.9%           18
+  fear                               98,767     57.9%           26
+  joy                                98,767     57.9%           21
+  sadness                            98,767     57.9%           24
+  surprise                           98,767     57.9%           15
+  trust                              98,767     57.9%           26
+  negative                           98,767     57.9%           37
+  positive                           98,767     57.9%           36
+  n_words                            98,767     57.9%          826
+  anger_norm                         98,767     57.9%        1,893
+  anticipation_norm                  98,767     57.9%        1,892
+  disgust_norm                       98,767     57.9%        1,624
+  fear_norm                          98,767     57.9%        1,973
+  joy_norm                           98,767     57.9%        1,911
+  sadness_norm                       98,767     57.9%        1,864
+  surprise_norm                      98,767     57.9%        1,495
+  trust_norm                         98,767     57.9%        1,928
+  negative_norm                      98,767     57.9%        2,286
+  positive_norm                      98,767     57.9%        2,490
+  anger_norm2                        99,241     58.2%          410
+  anticipation_norm2                 99,241     58.2%          379
+  disgust_norm2                      99,241     58.2%          326
+  fear_norm2                         99,241     58.2%          414
+  joy_norm2                          99,241     58.2%          388
+  sadness_norm2                      99,241     58.2%          379
+  surprise_norm2                     99,241     58.2%          318
+  trust_norm2                        99,241     58.2%          440
+  negative_norm2                     99,184     58.1%          289
+  positive_norm2                     99,184     58.1%          286
+  negative_bog_jr                    98,767     57.9%           53
+  positive_bog_jr                    98,767     57.9%           59
+  Bayes                              98,767     57.9%            5
+  Negative_Bayes                     98,767     57.9%            3
+  Neutral_Bayes                      98,767     57.9%            2
+  Positive_Bayes                     98,767     57.9%            2
+  LDA_Topic                          98,767     57.9%            9
+  Celebrate                          98,767     57.9%            4
+  Desire                             98,767     57.9%            2
+  Explore                            98,767     57.9%            2
+  Fun                                98,767     57.9%            2
+  Hope                               98,767     57.9%            2
+  Love                               98,767     57.9%            2
+  Nostalgia                          98,767     57.9%            2
+  Thug                               98,767     57.9%            2
+  bing_norm_negative                      8      0.0%            2
+  bing_norm_neutral                       0      0.0%            2
+  bing_norm_positive                      0      0.0%            2
+  Argentina                               0      0.0%            2
+  Australia                               0      0.0%            2
+  Austria                                 0      0.0%            2
+  Belgium                                 0      0.0%            2
+  Brazil                                  0      0.0%            2
+  Canada                                  0      0.0%            2
+  Chile                                   0      0.0%            2
+  Colombia                                0      0.0%            2
+  Costa Rica                              0      0.0%            2
+  Denmark                                 0      0.0%            2
+  Ecuador                                 0      0.0%            2
+  Finland                                 0      0.0%            2
+  France                                  0      0.0%            2
+  Germany                                 0      0.0%            2
+  Global                                  0      0.0%            2
+  Indonesia                               0      0.0%            2
+  Ireland                                 0      0.0%            2
+  Italy                                   0      0.0%            2
+  Malaysia                                0      0.0%            2
+  Mexico                                  0      0.0%            2
+  Netherlands                             0      0.0%            2
+  New Zealand                             0      0.0%            2
+  Norway                                  0      0.0%            2
+  Peru                                    0      0.0%            2
+  Philippines                             0      0.0%            2
+  Poland                                  0      0.0%            2
+  Portugal                                0      0.0%            2
+  Singapore                               0      0.0%            2
+  Spain                                   0      0.0%            2
+  Sweden                                  0      0.0%            2
+  Switzerland                             0      0.0%            2
+  Taiwan                                  0      0.0%            2
+  Turkey                                  0      0.0%            2
+  UK                                      0      0.0%            2
+  USA                                     0      0.0%            2
+  Popu_max                                0      0.0%          201
+  Top10_dummy                             0      0.0%           39
+  Top50_dummy                             0      0.0%            2
+  Cluster                                 0      0.0%            6
+
+Rango de 'Release_date':  My Love!"""  ->  n-a
+
+Listo. Reporte guardado en: /app/outputs/resultados_01_exploracion.txt
