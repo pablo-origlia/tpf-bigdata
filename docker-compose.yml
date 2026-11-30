@@ -8,7 +8,8 @@ x-app: &app
     - ./data:/data
     - ./src:/app/src
     - ./notebooks:/app/notebooks
-    - ./outputs:/app/outputs
+    - ./results:/app/results
+    - ./docs:/app/docs
 
 services:
   spark-master:
@@ -41,3 +42,14 @@ services:
       - "4040:4040"   # Spark UI de la aplicación en ejecución
     depends_on:
       - spark-master
+
+  # Compilación del informe en LaTeX (PDF). Uso:  make informe
+  # La imagen completa de TeX Live es grande (varios GB) y se descarga una sola vez.
+  latex:
+    image: texlive/texlive:latest
+    profiles: ["docs"]
+    working_dir: /work
+    volumes:
+      - ./docs/informe:/work
+    entrypoint: ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-outdir=build"]
+    command: ["main.tex"]
