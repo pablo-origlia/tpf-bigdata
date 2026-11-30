@@ -6,3 +6,4 @@ __pycache__/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !outputs/.gitkeep
+informe/*
