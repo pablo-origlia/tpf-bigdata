@@ -1,0 +1,40 @@
+# Reporte histórico de la versión anterior del script 03 (incluye la primera reconstrucción con la fórmula publicada).
+# La reconstrucción definitiva está en results/04_reconstruccion_popularidad/.
+======================================================================
+1) LECTURA Y VALIDACIÓN DE LOS REGISTROS DIARIOS
+Filas leídas: 9,807,001
+  country nulo                            1
+  fecha inválida                          1
+  posición fuera de 1-200                 1
+  uri inválida                       13,611
+Filas válidas: 9,793,390  (descartadas: 13,611)
+Rango de fechas real: 2017-01-01 -> 2020-11-05  |  días distintos: 1401
+Países en registros diarios: 35
+
+Registros por (país, día) - debería ser <= 200:
+ min  mediana  max
+ 198      200  200
+Duplicados (país, día, uri): 0
+
+======================================================================
+2) FORMATO: CSV vs PARQUET (misma agregación: filas por país)
+   Escribir Parquet (9.8M filas)                     7.3 s
+   Agregación leyendo CSV                            3.2 s
+   Agregación leyendo Parquet                        0.3 s
+
+======================================================================
+3) RECONSTRUCCIÓN DEL PUNTAJE DE POPULARIDAD (fórmula publicada)
+Pares (país, canción) recalculados: 183,894
+
+======================================================================
+4) VALIDACIÓN CONTRA 'Final database' (columna Popularity)
+Países solo en registros diarios: []
+Países solo en Final database:    []
+Coinciden (país, canción):       170,611
+Solo en recalculado:             13,283
+Solo en Final database:          0
+
+ correlacion  error_abs_medio  error_abs_max  %_exactos(<0.01)  %_dif<1  %_error_rel<1%
+    0.999983          23.6778         3477.0             75.76    75.76           95.22
+
+Consistencia de Popu_max con la mejor posición recalculada: 100.0 % coincide

@@ -1,0 +1,93 @@
+Filas: 170,611 | pliegues externos: 5 | internos: 3 | algoritmos: ['gbt', 'rf', 'lr'] | modo: COMPLETO
+
+======================================================================
+A) AJUSTE DE HIPERPARÁMETROS (validación cruzada anidada, pliegues agrupados por canción)
+
+--- GBT: 12 combinaciones x 3 pliegues internos x 5 pliegues externos ---
+   pliegue 0: mejor={'maxDepth': 7, 'maxIter': 80, 'stepSize': 0.1}  AUC interno=0.6546 | prueba: defecto=0.6472 ajustado=0.6657  (475 s)
+   pliegue 1: mejor={'maxDepth': 7, 'maxIter': 80, 'stepSize': 0.1}  AUC interno=0.6547 | prueba: defecto=0.6493 ajustado=0.6659  (460 s)
+   pliegue 2: mejor={'maxDepth': 5, 'maxIter': 80, 'stepSize': 0.1}  AUC interno=0.6497 | prueba: defecto=0.6393 ajustado=0.6570  (450 s)
+   pliegue 3: mejor={'maxDepth': 7, 'maxIter': 80, 'stepSize': 0.1}  AUC interno=0.6549 | prueba: defecto=0.6337 ajustado=0.6718  (464 s)
+   pliegue 4: mejor={'maxDepth': 7, 'maxIter': 80, 'stepSize': 0.1}  AUC interno=0.6536 | prueba: defecto=0.6522 ajustado=0.6677  (464 s)
+
+--- Random forest: 4 combinaciones x 3 pliegues internos x 5 pliegues externos ---
+   pliegue 0: mejor={'numTrees': 150, 'maxDepth': 12}  AUC interno=0.6366 | prueba: defecto=0.6301 ajustado=0.6468  (249 s)
+   pliegue 1: mejor={'numTrees': 150, 'maxDepth': 12}  AUC interno=0.6381 | prueba: defecto=0.6322 ajustado=0.6472  (256 s)
+   pliegue 2: mejor={'numTrees': 150, 'maxDepth': 12}  AUC interno=0.6379 | prueba: defecto=0.6242 ajustado=0.6365  (270 s)
+   pliegue 3: mejor={'numTrees': 150, 'maxDepth': 12}  AUC interno=0.6394 | prueba: defecto=0.6160 ajustado=0.6350  (271 s)
+   pliegue 4: mejor={'numTrees': 150, 'maxDepth': 12}  AUC interno=0.6364 | prueba: defecto=0.6381 ajustado=0.6518  (258 s)
+
+--- Regresión logística: 8 combinaciones x 3 pliegues internos x 5 pliegues externos ---
+   pliegue 0: mejor={'regParam': 0.01, 'elasticNetParam': 0.0}  AUC interno=0.6214 | prueba: defecto=0.6180 ajustado=0.6180  (52 s)
+   pliegue 1: mejor={'regParam': 0.01, 'elasticNetParam': 0.0}  AUC interno=0.6188 | prueba: defecto=0.6232 ajustado=0.6233  (51 s)
+   pliegue 2: mejor={'regParam': 0.01, 'elasticNetParam': 0.0}  AUC interno=0.6203 | prueba: defecto=0.6178 ajustado=0.6185  (49 s)
+   pliegue 3: mejor={'regParam': 0.001, 'elasticNetParam': 0.5}  AUC interno=0.6215 | prueba: defecto=0.6171 ajustado=0.6169  (51 s)
+   pliegue 4: mejor={'regParam': 0.001, 'elasticNetParam': 0.5}  AUC interno=0.6188 | prueba: defecto=0.6343 ajustado=0.6344  (52 s)
+
+======================================================================
+RESUMEN: configuración por defecto frente a ajustada (media de pliegues externos; IC 95 % t de Student)
+          algoritmo  defecto  defecto_IC_bajo  defecto_IC_alto  ajustado  ajustado_IC_bajo  ajustado_IC_alto  delta  delta_IC_bajo  delta_IC_alto significativo
+                GBT   0.6444           0.6349           0.6539    0.6656            0.6589            0.6723 0.0213         0.0095         0.0331            sí
+      Random forest   0.6281           0.6177           0.6386    0.6435            0.6344            0.6526 0.0153         0.0121         0.0186            sí
+Regresión logística   0.6221           0.6131           0.6311    0.6222            0.6133            0.6312 0.0001        -0.0003         0.0005            no
+
+Otras métricas (delta ajustado - defecto):
+          algoritmo metrica  defecto  ajustado   delta  delta_IC_bajo  delta_IC_alto significativo
+                GBT  AUC_PR   0.4036    0.4396  0.0360         0.0201         0.0519            sí
+                GBT      F1   0.5943    0.6394  0.0450         0.0262         0.0639            sí
+      Random forest  AUC_PR   0.3874    0.4100  0.0226         0.0174         0.0278            sí
+      Random forest      F1   0.5616    0.6041  0.0425         0.0382         0.0468            sí
+Regresión logística  AUC_PR   0.3781    0.3783  0.0002        -0.0004         0.0007            no
+Regresión logística      F1   0.5792    0.5783 -0.0009        -0.0019         0.0001            no
+
+HIPERPARÁMETROS ELEGIDOS POR PLIEGUE EXTERNO
+  GBT                  consenso: {'maxDepth': 7, 'maxIter': 80, 'stepSize': 0.1}  (elegido en 4 de 5 pliegues; combinaciones distintas: 2)
+  Random forest        consenso: {'maxDepth': 12, 'numTrees': 150}  (elegido en 5 de 5 pliegues; combinaciones distintas: 1)
+  Regresión logística  consenso: {'elasticNetParam': 0.0, 'regParam': 0.01}  (elegido en 3 de 5 pliegues; combinaciones distintas: 2)
+   figura guardada: /app/docs/informe/figuras/f08_auc_defecto_vs_ajustado.png
+
+======================================================================
+B) MODELO LOCAL FRENTE A GLOBAL CON GBT AJUSTADO  (hiperparámetros de consenso: {'maxDepth': 7, 'maxIter': 80, 'stepSize': 0.1})
+   Nota: los hiperparámetros de consenso se eligieron con todos los datos; se aplican por igual al modelo global y a los locales,
+   por lo que la comparación entre ambos es justa aunque el nivel absoluto de AUC sea algo optimista.
+   predicciones globales fuera de muestra (defecto y ajustado): 186 s
+   AUC global (defecto): 0.6442
+   AUC global (ajustado): 0.6679
+   Argentina    delta defecto=+0.0156 [-0.0132; +0.0444] | ajustado=-0.0166 [-0.0331; -0.0001]  (80 s)
+   USA          delta defecto=+0.0388 [+0.0107; +0.0669] | ajustado=+0.0292 [+0.0078; +0.0507]  (82 s)
+   UK           delta defecto=+0.0314 [+0.0147; +0.0481] | ajustado=+0.0310 [+0.0073; +0.0548]  (82 s)
+   Global       delta defecto=+0.0988 [+0.0879; +0.1096] | ajustado=+0.0434 [+0.0261; +0.0608]  (79 s)
+   Spain        delta defecto=+0.0012 [-0.0199; +0.0224] | ajustado=-0.0133 [-0.0430; +0.0164]  (80 s)
+   Mexico       delta defecto=+0.0226 [+0.0016; +0.0435] | ajustado=+0.0062 [-0.0137; +0.0261]  (80 s)
+   Brazil       delta defecto=+0.0530 [+0.0365; +0.0696] | ajustado=+0.0259 [-0.0086; +0.0603]  (79 s)
+   Chile        delta defecto=+0.0068 [-0.0475; +0.0610] | ajustado=-0.0048 [-0.0298; +0.0202]  (80 s)
+   Germany      delta defecto=+0.0204 [+0.0081; +0.0327] | ajustado=+0.0156 [-0.0121; +0.0433]  (81 s)
+   France       delta defecto=+0.0577 [+0.0152; +0.1003] | ajustado=+0.0331 [+0.0022; +0.0640]  (80 s)
+   Indonesia    delta defecto=+0.0160 [-0.0125; +0.0446] | ajustado=+0.0262 [+0.0007; +0.0516]  (78 s)
+
+Resumen:
+     pais  filas  AUC_local_defecto  AUC_global_defecto  delta_defecto            resultado_defecto  AUC_local_ajustado  AUC_global_ajustado  delta_ajustado           resultado_ajustado
+Argentina   3021             0.6937              0.6781         0.0156 sin diferencia significativa              0.6891               0.7057         -0.0166                 global mejor
+      USA   6645             0.6741              0.6353         0.0388                  local mejor              0.6937               0.6644          0.0292                  local mejor
+       UK   6539             0.7000              0.6687         0.0314                  local mejor              0.7184               0.6874          0.0310                  local mejor
+   Global   5461             0.6783              0.5796         0.0988                  local mejor              0.6789               0.6355          0.0434                  local mejor
+    Spain   4285             0.6749              0.6736         0.0012 sin diferencia significativa              0.6775               0.6908         -0.0133 sin diferencia significativa
+   Mexico   2833             0.6766              0.6541         0.0226                  local mejor              0.6801               0.6739          0.0062 sin diferencia significativa
+   Brazil   3318             0.6522              0.5992         0.0530                  local mejor              0.6612               0.6354          0.0259 sin diferencia significativa
+    Chile   3499             0.6894              0.6826         0.0068 sin diferencia significativa              0.6911               0.6959         -0.0048 sin diferencia significativa
+  Germany   6941             0.6575              0.6371         0.0204                  local mejor              0.6699               0.6543          0.0156 sin diferencia significativa
+   France   6449             0.6733              0.6156         0.0577                  local mejor              0.7018               0.6688          0.0331                  local mejor
+Indonesia   3069             0.6236              0.6075         0.0160 sin diferencia significativa              0.6438               0.6176          0.0262                  local mejor
+
+Mercados donde el modelo local supera significativamente al global: 7 de 11 con la configuración por defecto; 5 de 11 con el GBT ajustado.
+Diferencia media local - global: +0.0329 (defecto) -> +0.0160 (ajustado)
+Argentina: +0.0156 [-0.0132; +0.0444] -> -0.0166 [-0.0331; -0.0001]
+   figura guardada: /app/docs/informe/figuras/f08_local_vs_global_ajustado.png
+
+======================================================================
+CONCLUSIONES DE LA ETAPA
+  GBT                  AUC 0.6444 -> 0.6656  (delta +0.0213 [+0.0095; +0.0331], significativo)
+  Random forest        AUC 0.6281 -> 0.6435  (delta +0.0153 [+0.0121; +0.0186], significativo)
+  Regresión logística  AUC 0.6221 -> 0.6222  (delta +0.0001 [-0.0003; +0.0005], no significativo)
+
+Listo. Reporte guardado en: /app/results/08_hiperparametros/reporte.txt

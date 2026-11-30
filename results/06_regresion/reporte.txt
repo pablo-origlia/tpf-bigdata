@@ -1,0 +1,165 @@
+Filas (Final x recalculado): 170,611 | pliegues: 5 | modo: COMPLETO
+Filas de la Final database sin pareja en el recalculado: 0
+
+######################################################################
+OBJETIVO: log(Popularity)
+######################################################################
+Descripción: {'media': 6.31, 'sd': 2.456, 'min': -0.223, 'max': 12.362}
+
+A) INCREMENTAL
+   E1 audio                       LinReg        R² = 0.0281 ± 0.0035   (7 s)
+   E1 audio                       RandomForest  R² = 0.0503 ± 0.0048   (33 s)
+   E1 audio                       GBT           R² = 0.0395 ± 0.0094   (30 s)
+   E2 +género                     GBT           R² = 0.0590 ± 0.0068   (33 s)
+   E3 +metadatos                  GBT           R² = 0.0687 ± 0.0062   (35 s)
+   E4 +tiempo                     GBT           R² = 0.0870 ± 0.0080   (36 s)
+   E5 +país                       LinReg        R² = 0.0730 ± 0.0066   (8 s)
+   E5 +país                       RandomForest  R² = 0.0821 ± 0.0041   (51 s)
+   E5 +país                       GBT           R² = 0.0948 ± 0.0078   (39 s)
+   E6 +followers (fuga?)          LinReg        R² = 0.0839 ± 0.0077   (9 s)
+   E6 +followers (fuga?)          RandomForest  R² = 0.1024 ± 0.0080   (53 s)
+   E6 +followers (fuga?)          GBT           R² = 0.1156 ± 0.0111   (181 s)
+
+B) ABLACIÓN (E5 sin un grupo; GBT)
+   E5 sin audio                   GBT           R² = 0.0886 ± 0.0074   (36 s)
+   E5 sin genero                  GBT           R² = 0.0789 ± 0.0065   (36 s)
+   E5 sin meta                    GBT           R² = 0.0892 ± 0.0072   (39 s)
+   E5 sin tiempo                  GBT           R² = 0.0781 ± 0.0045   (39 s)
+   E5 sin pais                    GBT           R² = 0.0870 ± 0.0080   (34 s)
+
+C) SUBCONJUNTO CON LETRAS (GBT)
+   L0 E5 (subset letras)          GBT           R² = 0.0677 ± 0.0157   (26 s)
+   L1 E5 + letras                 GBT           R² = 0.0646 ± 0.0157   (36 s)
+
+######################################################################
+OBJETIVO: log(dias_en_chart)
+######################################################################
+Descripción: {'media': 2.441, 'sd': 1.886, 'min': 0.0, 'max': 7.245}
+
+A) INCREMENTAL
+   E1 audio                       LinReg        R² = 0.0360 ± 0.0051   (4 s)
+   E1 audio                       RandomForest  R² = 0.0602 ± 0.0047   (35 s)
+   E1 audio                       GBT           R² = 0.0451 ± 0.0104   (28 s)
+   E2 +género                     GBT           R² = 0.0730 ± 0.0109   (32 s)
+   E3 +metadatos                  GBT           R² = 0.0836 ± 0.0074   (33 s)
+   E4 +tiempo                     GBT           R² = 0.1168 ± 0.0100   (34 s)
+   E5 +país                       LinReg        R² = 0.0969 ± 0.0064   (8 s)
+   E5 +país                       RandomForest  R² = 0.1104 ± 0.0050   (52 s)
+   E5 +país                       GBT           R² = 0.1300 ± 0.0121   (40 s)
+   E6 +followers (fuga?)          LinReg        R² = 0.1022 ± 0.0076   (9 s)
+   E6 +followers (fuga?)          RandomForest  R² = 0.1235 ± 0.0068   (52 s)
+   E6 +followers (fuga?)          GBT           R² = 0.1483 ± 0.0123   (39 s)
+
+B) ABLACIÓN (E5 sin un grupo; GBT)
+   E5 sin audio                   GBT           R² = 0.1208 ± 0.0116   (34 s)
+   E5 sin genero                  GBT           R² = 0.1129 ± 0.0102   (35 s)
+   E5 sin meta                    GBT           R² = 0.1240 ± 0.0076   (37 s)
+   E5 sin tiempo                  GBT           R² = 0.1004 ± 0.0070   (39 s)
+   E5 sin pais                    GBT           R² = 0.1168 ± 0.0100   (34 s)
+
+C) SUBCONJUNTO CON LETRAS (GBT)
+   L0 E5 (subset letras)          GBT           R² = 0.0867 ± 0.0107   (26 s)
+   L1 E5 + letras                 GBT           R² = 0.0883 ± 0.0120   (36 s)
+
+======================================================================
+RESUMEN (media de 5 pliegues; IC 95% con t de Student)
+ objetivo           experimento       modelo      R2  R2_sd   RMSE    MAE  n_vars  IC95_bajo  IC95_alto
+y_logdias E0 línea base (media)        Media -0.0008 0.0005 1.8864 1.6253       0    -0.0014    -0.0002
+y_logdias              E1 audio          GBT  0.0451 0.0104 1.8426 1.5585      13     0.0322     0.0579
+y_logdias              E1 audio       LinReg  0.0360 0.0051 1.8514 1.5832      13     0.0298     0.0423
+y_logdias              E1 audio RandomForest  0.0602 0.0047 1.8280 1.5571      13     0.0544     0.0660
+y_logdias            E2 +género          GBT  0.0730 0.0109 1.8154 1.5315      14     0.0595     0.0865
+y_logdias         E3 +metadatos          GBT  0.0836 0.0074 1.8051 1.5158      20     0.0745     0.0927
+y_logdias            E4 +tiempo          GBT  0.1168 0.0100 1.7721 1.4817      22     0.1043     0.1292
+y_logdias              E5 +país          GBT  0.1300 0.0121 1.7587 1.4729      23     0.1151     0.1450
+y_logdias              E5 +país       LinReg  0.0969 0.0064 1.7919 1.5136      23     0.0889     0.1049
+y_logdias              E5 +país RandomForest  0.1104 0.0050 1.7785 1.5042      23     0.1042     0.1166
+y_logdias          E5 sin audio          GBT  0.1208 0.0116 1.7680 1.4869      10     0.1064     0.1352
+y_logdias         E5 sin genero          GBT  0.1129 0.0102 1.7760 1.4898      22     0.1001     0.1256
+y_logdias           E5 sin meta          GBT  0.1240 0.0076 1.7648 1.4847      17     0.1146     0.1334
+y_logdias           E5 sin pais          GBT  0.1168 0.0100 1.7721 1.4817      22     0.1043     0.1292
+y_logdias         E5 sin tiempo          GBT  0.1004 0.0070 1.7885 1.5025      21     0.0918     0.1090
+y_logdias E6 +followers (fuga?)          GBT  0.1483 0.0123 1.7401 1.4536      24     0.1330     0.1636
+y_logdias E6 +followers (fuga?)       LinReg  0.1022 0.0076 1.7867 1.5083      24     0.0927     0.1116
+y_logdias E6 +followers (fuga?) RandomForest  0.1235 0.0068 1.7653 1.4912      24     0.1151     0.1320
+y_logdias L0 E5 (subset letras)          GBT  0.0867 0.0107 1.8119 1.5140      23     0.0734     0.1000
+y_logdias        L1 E5 + letras          GBT  0.0883 0.0120 1.8104 1.5113      47     0.0734     0.1032
+ y_logpop E0 línea base (media)        Media -0.0007 0.0004 2.4560 2.0610       0    -0.0013    -0.0002
+ y_logpop              E1 audio          GBT  0.0395 0.0094 2.4061 1.9937      13     0.0278     0.0512
+ y_logpop              E1 audio       LinReg  0.0281 0.0035 2.4203 2.0207      13     0.0238     0.0325
+ y_logpop              E1 audio RandomForest  0.0503 0.0048 2.3926 1.9906      13     0.0443     0.0563
+ y_logpop            E2 +género          GBT  0.0590 0.0068 2.3815 1.9702      14     0.0506     0.0674
+ y_logpop         E3 +metadatos          GBT  0.0687 0.0062 2.3692 1.9544      20     0.0610     0.0765
+ y_logpop            E4 +tiempo          GBT  0.0870 0.0080 2.3459 1.9288      22     0.0770     0.0969
+ y_logpop              E5 +país          GBT  0.0948 0.0078 2.3357 1.9199      23     0.0851     0.1045
+ y_logpop              E5 +país       LinReg  0.0730 0.0066 2.3637 1.9571      23     0.0649     0.0812
+ y_logpop              E5 +país RandomForest  0.0821 0.0041 2.3522 1.9463      23     0.0770     0.0872
+ y_logpop          E5 sin audio          GBT  0.0886 0.0074 2.3437 1.9322      10     0.0795     0.0978
+ y_logpop         E5 sin genero          GBT  0.0789 0.0065 2.3562 1.9409      22     0.0709     0.0869
+ y_logpop           E5 sin meta          GBT  0.0892 0.0072 2.3430 1.9316      17     0.0802     0.0982
+ y_logpop           E5 sin pais          GBT  0.0870 0.0080 2.3459 1.9288      22     0.0770     0.0969
+ y_logpop         E5 sin tiempo          GBT  0.0781 0.0045 2.3573 1.9430      21     0.0725     0.0837
+ y_logpop E6 +followers (fuga?)          GBT  0.1156 0.0111 2.3087 1.8913      24     0.1018     0.1294
+ y_logpop E6 +followers (fuga?)       LinReg  0.0839 0.0077 2.3497 1.9425      24     0.0744     0.0935
+ y_logpop E6 +followers (fuga?) RandomForest  0.1024 0.0080 2.3259 1.9206      24     0.0925     0.1124
+ y_logpop L0 E5 (subset letras)          GBT  0.0677 0.0157 2.3748 1.9499      23     0.0483     0.0872
+ y_logpop        L1 E5 + letras          GBT  0.0646 0.0157 2.3786 1.9561      47     0.0451     0.0842
+
+======================================================================
+D) DIFERENCIAS PAREADAS DE R² (B - A) por pliegue [GBT]. IC aproximados (pliegues no independientes).
+          objetivo                           comparacion  delta_R2  IC95_bajo  IC95_alto significativo
+   log(Popularity)                     aporte del género    0.0195     0.0154     0.0236            sí
+   log(Popularity)                   aporte de metadatos    0.0097     0.0035     0.0160            sí
+   log(Popularity)         aporte de variables de tiempo    0.0182     0.0132     0.0233            sí
+   log(Popularity)                       aporte del país    0.0079     0.0043     0.0114            sí
+   log(Popularity)            aporte de Artist_followers    0.0208     0.0138     0.0278            sí
+   log(Popularity) aporte del AUDIO (E5 vs E5 sin audio)    0.0062    -0.0037     0.0161            no
+   log(Popularity)                  aporte de las letras   -0.0031    -0.0255     0.0193            no
+log(dias_en_chart)                     aporte del género    0.0279     0.0175     0.0383            sí
+log(dias_en_chart)                   aporte de metadatos    0.0106     0.0049     0.0163            sí
+log(dias_en_chart)         aporte de variables de tiempo    0.0332     0.0279     0.0384            sí
+log(dias_en_chart)                       aporte del país    0.0133     0.0085     0.0181            sí
+log(dias_en_chart)            aporte de Artist_followers    0.0183     0.0137     0.0229            sí
+log(dias_en_chart) aporte del AUDIO (E5 vs E5 sin audio)    0.0092     0.0039     0.0145            sí
+log(dias_en_chart)                  aporte de las letras    0.0016    -0.0067     0.0099            no
+
+======================================================================
+E) IMPORTANCIA DE VARIABLES (GBT, E5). Interpretar con cautela: la ablación es más fiable.
+
+log(Popularity) - por grupo:
+grupo
+audio     0.4726
+tiempo    0.1697
+genero    0.1562
+meta      0.1112
+pais      0.0903
+Top 8 variables:
+              variable  grupo  importancia
+Days_since_release_imp tiempo       0.1490
+   Tracks_in_album_imp   meta       0.0792
+      danceability_imp  audio       0.0668
+            energy_imp  audio       0.0602
+          loudness_imp  audio       0.0576
+             tempo_imp  audio       0.0461
+      acousticness_imp  audio       0.0459
+  instrumentalness_imp  audio       0.0434
+
+log(dias_en_chart) - por grupo:
+grupo
+audio     0.4302
+tiempo    0.1685
+genero    0.1576
+pais      0.1362
+meta      0.1075
+Top 8 variables:
+              variable  grupo  importancia
+Days_since_release_imp tiempo       0.1418
+   Tracks_in_album_imp   meta       0.0620
+  instrumentalness_imp  audio       0.0551
+      acousticness_imp  audio       0.0545
+      danceability_imp  audio       0.0511
+       duration_ms_imp  audio       0.0477
+          loudness_imp  audio       0.0466
+      Genre_new_oh_pop genero       0.0369
+
+Listo. Reporte guardado en: /app/outputs/resultados_08_regresion.txt

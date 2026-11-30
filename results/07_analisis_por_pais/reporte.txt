@@ -1,0 +1,170 @@
+Filas: 170,611 | pliegues: 5 | bootstrap: 300 réplicas | modo: COMPLETO
+
+======================================================================
+A) AUC POR PAÍS DEL MODELO GLOBAL (E5, GBT; predicciones fuera de muestra)
+   predicciones fuera de muestra: 170,611 filas (51 s)
+   bootstrap por canción: 300 réplicas (16 s)
+AUC global (todas las filas): 0.6442   IC95 bootstrap: [0.6382; 0.6513]
+       pais  filas  positivos  tasa_top50    AUC  IC95_bajo  IC95_alto  AUC_PR  dif_vs_global  dif_IC95_bajo  dif_IC95_alto difiere_del_global
+       Peru   2698        649       0.241 0.7052     0.6837     0.7267  0.3968         0.0610         0.0407         0.0816                 sí
+    Ireland   5370       1455       0.271 0.6855     0.6696     0.7004  0.3908         0.0412         0.0271         0.0550                 sí
+      Chile   3499        813       0.232 0.6812     0.6606     0.7012  0.3629         0.0369         0.0162         0.0558                 sí
+  Argentina   3021        777       0.257 0.6765     0.6531     0.6939  0.3872         0.0323         0.0108         0.0508                 sí
+   Colombia   3216        758       0.236 0.6722     0.6532     0.6931  0.3580         0.0280         0.0098         0.0499                 sí
+      Spain   4285        962       0.225 0.6707     0.6526     0.6908  0.3633         0.0265         0.0086         0.0444                 sí
+         UK   6539       1719       0.263 0.6690     0.6551     0.6830  0.3734         0.0248         0.0121         0.0379                 sí
+    Ecuador   2660        740       0.278 0.6679     0.6476     0.6917  0.4005         0.0237         0.0031         0.0476                 sí
+      Italy   5219       1953       0.374 0.6601     0.6456     0.6743  0.5207         0.0158         0.0013         0.0293                 sí
+  Australia   4034       1234       0.306 0.6597     0.6440     0.6777  0.4131         0.0155         0.0008         0.0295                 sí
+     Mexico   2833        859       0.303 0.6528     0.6321     0.6739  0.4286         0.0086        -0.0118         0.0290                 no
+    Austria   6528       2002       0.307 0.6521     0.6386     0.6670  0.4165         0.0078        -0.0039         0.0206                 no
+New Zealand   3591       1179       0.328 0.6504     0.6336     0.6691  0.4292         0.0062        -0.0083         0.0217                 no
+     Poland   5272       1765       0.335 0.6472     0.6323     0.6623  0.4611         0.0030        -0.0107         0.0164                 no
+    Finland   6783       2160       0.318 0.6458     0.6314     0.6583  0.4286         0.0015        -0.0124         0.0143                 no
+ Costa Rica   2975        845       0.284 0.6458     0.6273     0.6654  0.3802         0.0016        -0.0164         0.0211                 no
+    Denmark   5233       1795       0.343 0.6450     0.6290     0.6617  0.4466         0.0007        -0.0151         0.0147                 no
+Philippines   2806        833       0.297 0.6388     0.6175     0.6615  0.3904        -0.0054        -0.0254         0.0175                 no
+     Canada   5635       1907       0.338 0.6385     0.6246     0.6524  0.4418        -0.0058        -0.0180         0.0075                 no
+    Germany   6941       2191       0.316 0.6366     0.6220     0.6491  0.4212        -0.0077        -0.0200         0.0046                 no
+        USA   6645       2324       0.350 0.6346     0.6221     0.6460  0.4534        -0.0097        -0.0225         0.0013                 no
+   Portugal   4589       1166       0.254 0.6318     0.6138     0.6494  0.3400        -0.0124        -0.0281         0.0014                 no
+     Sweden   6969       1911       0.274 0.6283     0.6139     0.6420  0.3664        -0.0160        -0.0294        -0.0038                 sí
+     Taiwan   7594       1656       0.218 0.6239     0.6116     0.6393  0.2867        -0.0203        -0.0330        -0.0059                 sí
+     Turkey   3365       1063       0.316 0.6188     0.6004     0.6379  0.3901        -0.0254        -0.0432        -0.0074                 sí
+     France   6449       2426       0.376 0.6141     0.6010     0.6260  0.4751        -0.0301        -0.0441        -0.0172                 sí
+  Singapore   3622       1172       0.324 0.6110     0.5918     0.6296  0.3968        -0.0332        -0.0494        -0.0151                 sí
+  Indonesia   3069        892       0.291 0.6078     0.5869     0.6315  0.3658        -0.0365        -0.0573        -0.0130                 sí
+Switzerland   7685       2419       0.315 0.6060     0.5931     0.6216  0.3882        -0.0382        -0.0497        -0.0250                 sí
+    Belgium   6037       1548       0.256 0.6052     0.5899     0.6208  0.3257        -0.0390        -0.0524        -0.0258                 sí
+     Norway   6073       1459       0.240 0.6026     0.5869     0.6190  0.3041        -0.0416        -0.0549        -0.0279                 sí
+Netherlands   6695       1848       0.276 0.6013     0.5857     0.6159  0.3315        -0.0429        -0.0569        -0.0292                 sí
+     Brazil   3318        949       0.286 0.5996     0.5822     0.6190  0.3423        -0.0446        -0.0613        -0.0249                 sí
+   Malaysia   3902       1220       0.313 0.5810     0.5627     0.5976  0.3664        -0.0632        -0.0796        -0.0475                 sí
+     Global   5461       1661       0.304 0.5794     0.5648     0.5935  0.3501        -0.0648        -0.0782        -0.0524                 sí
+
+Argentina frente al resto de los mercados: AUC 0.6765 vs 0.6436  | diferencia +0.0328  IC95 [+0.0111; +0.0517]
+
+C1) País con mayor AUC: Peru (0.705 [0.684; 0.727]); menor: Global (0.579 [0.565; 0.594])
+    Países cuyo AUC difiere del global (IC95 de la diferencia sin el 0): 23 de 35
+    C1 SE CUMPLE (intervalos extremos sin solapamiento)
+   figura guardada: /app/docs/informe/figuras/f07_auc_por_pais.png
+
+======================================================================
+B) PERFIL SONORO DEL ÉXITO POR PAÍS (d de Cohen, Top 50 menos resto)
+Pruebas realizadas: 350; significativas con q < 0,05: 178; con |d| >= 0,2: 38
+
+Efecto medio por atributo (todos los países) y países con signo opuesto al promedio:
+        atributo  d_medio  d_min  d_max  paises_signif
+    danceability    0.203  0.057  0.448             31
+          energy    0.026 -0.116  0.188             20
+        loudness    0.135 -0.027  0.456             23
+     speechiness    0.072 -0.076  0.235             22
+    acousticness   -0.022 -0.196  0.107             12
+instrumentalness   -0.080 -0.144 -0.002             18
+        liveness   -0.047 -0.133  0.129             11
+         valence    0.083 -0.034  0.302             15
+           tempo    0.024 -0.083  0.152              6
+     duration_ms   -0.084 -0.283  0.072             20
+
+Argentina: perfil del éxito (Top 50 menos resto)
+        atributo      d  IC95_bajo  IC95_alto  q_BH  significativo
+    danceability  0.376      0.294      0.458 0.000           True
+          energy  0.117      0.036      0.199 0.012           True
+        loudness  0.324      0.242      0.406 0.000           True
+     speechiness  0.218      0.136      0.300 0.000           True
+    acousticness -0.013     -0.094      0.069 0.816          False
+instrumentalness -0.144     -0.225     -0.062 0.002           True
+        liveness -0.030     -0.112      0.051 0.550          False
+         valence  0.226      0.144      0.307 0.000           True
+           tempo  0.152      0.071      0.234 0.001           True
+     duration_ms -0.074     -0.156      0.007 0.125          False
+   figura guardada: /app/docs/informe/figuras/f07_heatmap_perfil_exito.png
+
+======================================================================
+C) MODELO LOCAL FRENTE A MODELO GLOBAL (GBT, validación cruzada por canción)
+   Argentina    local=0.6937 global=0.6781 delta=+0.0156 [-0.0132; +0.0444]  (18 s)
+   USA          local=0.6741 global=0.6353 delta=+0.0388 [+0.0107; +0.0669]  (17 s)
+   UK           local=0.7000 global=0.6687 delta=+0.0314 [+0.0147; +0.0481]  (17 s)
+   Global       local=0.6783 global=0.5796 delta=+0.0988 [+0.0879; +0.1096]  (16 s)
+   Spain        local=0.6749 global=0.6736 delta=+0.0012 [-0.0199; +0.0224]  (16 s)
+   Mexico       local=0.6766 global=0.6541 delta=+0.0226 [+0.0016; +0.0435]  (17 s)
+   Brazil       local=0.6522 global=0.5992 delta=+0.0530 [+0.0365; +0.0696]  (15 s)
+   Chile        local=0.6894 global=0.6826 delta=+0.0068 [-0.0475; +0.0610]  (16 s)
+   Germany      local=0.6575 global=0.6371 delta=+0.0204 [+0.0081; +0.0327]  (17 s)
+   France       local=0.6733 global=0.6156 delta=+0.0577 [+0.0152; +0.1003]  (18 s)
+   Indonesia    local=0.6236 global=0.6075 delta=+0.0160 [-0.0125; +0.0446]  (15 s)
+
+Resumen:
+     pais  filas  AUC_local  AUC_global  delta  IC95_bajo  IC95_alto                    resultado
+Argentina   3021     0.6937      0.6781 0.0156    -0.0132     0.0444 sin diferencia significativa
+      USA   6645     0.6741      0.6353 0.0388     0.0107     0.0669                  local mejor
+       UK   6539     0.7000      0.6687 0.0314     0.0147     0.0481                  local mejor
+   Global   5461     0.6783      0.5796 0.0988     0.0879     0.1096                  local mejor
+    Spain   4285     0.6749      0.6736 0.0012    -0.0199     0.0224 sin diferencia significativa
+   Mexico   2833     0.6766      0.6541 0.0226     0.0016     0.0435                  local mejor
+   Brazil   3318     0.6522      0.5992 0.0530     0.0365     0.0696                  local mejor
+    Chile   3499     0.6894      0.6826 0.0068    -0.0475     0.0610 sin diferencia significativa
+  Germany   6941     0.6575      0.6371 0.0204     0.0081     0.0327                  local mejor
+   France   6449     0.6733      0.6156 0.0577     0.0152     0.1003                  local mejor
+Indonesia   3069     0.6236      0.6075 0.0160    -0.0125     0.0446 sin diferencia significativa
+
+C2) Países donde el modelo local supera significativamente al global: ['USA', 'UK', 'Global', 'Mexico', 'Brazil', 'Germany', 'France']
+    Países donde el global supera al local: []
+    C2 SE CUMPLE
+   figura guardada: /app/docs/informe/figuras/f07_local_vs_global.png
+
+======================================================================
+D) ARGENTINA EN DETALLE
+Filas Argentina: 3,021 | resto: 167,590 | tasa Top 50: 0.257 vs 0.296
+
+D1) Perfil sonoro del mercado: canciones de Argentina frente a las de los demás países (d de Cohen)
+    (las filas no son independientes: una canción puede estar en varios países; es una descripción, no una prueba exacta)
+        atributo  media_foco  media_resto      d  IC95_bajo  IC95_alto     p  q_BH  relevante
+    danceability       0.704        0.667  0.259      0.223      0.295 0.000 0.000       True
+          energy       0.681        0.642  0.227      0.191      0.263 0.000 0.000       True
+        loudness      -5.698       -6.568  0.329      0.293      0.365 0.000 0.000       True
+     speechiness       0.107        0.124 -0.143     -0.179     -0.107 0.000 0.000      False
+    acousticness       0.222        0.243 -0.086     -0.122     -0.050 0.000 0.000      False
+instrumentalness       0.010        0.015 -0.060     -0.096     -0.024 0.001 0.001      False
+        liveness       0.171        0.177 -0.044     -0.080     -0.008 0.018 0.018      False
+         valence       0.578        0.491  0.392      0.356      0.428 0.000 0.000       True
+           tempo     122.368      120.921  0.050      0.014      0.086 0.006 0.007      False
+     duration_ms  212075.044   206584.933  0.111      0.075      0.147 0.000 0.000      False
+    C3 SE CUMPLE: atributos con q < 0,05 y |d| >= 0,2: ['danceability', 'energy', 'loudness', 'valence']
+
+D2) Géneros más frecuentes en Argentina (% de filas) frente al resto
+          genero  pct_foco  pct_resto  dif_pp
+             pop     33.76      35.20   -1.44
+           latin     23.30       5.35   17.95
+         hip hop     12.64      21.14   -8.49
+            rock      7.41       3.65    3.77
+             rap      5.26       8.00   -2.73
+            else      3.71       5.16   -1.45
+       reggaeton      2.65       0.55    2.10
+           k-pop      2.35       2.66   -0.31
+           indie      1.92       4.34   -2.42
+        boy band      1.89       1.15    0.74
+        r&b/soul      1.29       2.67   -1.38
+dance/electronic      1.13       3.41   -2.29
+   figura guardada: /app/docs/informe/figuras/f07_argentina_perfil_mercado.png
+
+D3) Países más parecidos a Argentina: por canciones compartidas (Jaccard) y por perfil sonoro medio (distancia euclídea de z-scores)
+vecino_por_canciones  jaccard vecino_por_perfil_sonoro  distancia
+             Ecuador    0.453                  Ecuador      0.133
+                Peru    0.442                    Chile      0.184
+          Costa Rica    0.415                 Colombia      0.188
+               Chile    0.413                     Peru      0.221
+            Colombia    0.393                    Spain      0.325
+              Mexico    0.377               Costa Rica      0.338
+               Spain    0.306                   Mexico      0.376
+              Global    0.189                   Global      0.665
+   figura guardada: /app/docs/informe/figuras/f07_similitud_paises.png
+
+======================================================================
+VEREDICTO SOBRE H3 (criterios fijados de antemano)
+  C1 (el AUC difiere entre países, intervalos extremos sin solapar): SÍ
+  C2 (algún modelo local supera significativamente al global):      SÍ
+  C3 (el perfil de Argentina difiere en algún atributo, q<0,05 y |d|>=0,2): SÍ
+  Criterios cumplidos: 3 de 3 -> H3 respaldada
+
+Listo. Reporte guardado en: /app/results/07_analisis_por_pais/reporte.txt

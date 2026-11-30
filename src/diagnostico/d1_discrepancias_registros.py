@@ -1,44 +1,30 @@
-"""
-Script 4 - Diagnóstico de las discrepancias entre el puntaje recalculado y 'Popularity'
+"""Diagnóstico d1 - Discrepancias entre el puntaje recalculado con la fórmula publicada y "Popularity"
 
-Hipótesis a contrastar:
-  H1. Faltan días en el archivo publicado para varios países (no todos tienen 1401 días),
-      mientras que los autores calcularon sobre el calendario completo.
-  H2. Las 13.611 filas con 'uri inválida' que descartamos eran registros reales.
-  H3. Los modificadores usados por los autores difieren de los publicados
-      (se estima por mínimos cuadrados el puntaje efectivo por posición/tramo).
+Contrasta tres hipótesis: (H1) días faltantes por país, (H2) filas con URI "N/A" descartadas (texto literal N\\A en el CSV),
+(H3) puntaje efectivo por posición estimado por mínimos cuadrados.
+Resultado: H1 descartada; H2 son días vacíos (~68 días-país); H3 apuntó a la posición 11 (ver d2).
 
-Requiere haber ejecutado antes el script 03 (usa data/processed/charts.parquet).
-
-Uso:
-    python src/04_diagnostico_discrepancias.py
-
-Genera: outputs/resultados_04_diagnostico.txt
+Uso:    python src/diagnostico/d1_discrepancias_registros.py
+Requiere: etapa 03.
+Salida: results/diagnostico/d1_discrepancias_registros.txt
+Informe: Anexo (trazabilidad del hallazgo de la etapa 04).
 """
 import sys
 
 import numpy as np
 from pyspark.sql import functions as F
 
-from common.final_db import load_final_clean
-from common.spark_session import get_spark
+from tpf import config
+from tpf.final_db import load_final_clean
+from tpf.report import Report
+from tpf.spark_session import get_spark
 
-CHARTS_CSV = sys.argv[1] if len(sys.argv) > 1 else "/data/raw/Database to calculate popularity.csv"
-FINAL_CSV = sys.argv[2] if len(sys.argv) > 2 else "/data/raw/Final database.csv"
-CHARTS_PQ = "/data/processed/charts.parquet"
-REPORT = "/app/outputs/resultados_04_diagnostico.txt"
-_f = open(REPORT, "w", encoding="utf-8")
-
-
-def out(*args):
-    s = " ".join(str(a) for a in args)
-    print(s)
-    _f.write(s + "\n")
-    _f.flush()
-
-
-def show(pdf):
-    out(pdf.to_string(index=False))
+CHARTS_CSV = sys.argv[1] if len(sys.argv) > 1 else str(config.CHARTS_CSV)
+FINAL_CSV = sys.argv[2] if len(sys.argv) > 2 else str(config.FINAL_CSV)
+CHARTS_PQ = str(config.CHARTS_PQ)
+rep = Report("diagnostico", "d1_discrepancias_registros.txt")
+out = rep.out
+show = rep.show
 
 
 spark = get_spark("tpf-diagnostico")
@@ -132,5 +118,5 @@ def fit(df, label):
 
 fit(j, "Todos los países")
 fit(j.filter(F.col("country").isin(complete)), f"Solo países con calendario completo ({max_days} días; n={len(complete)})")
-out("\nListo. Reporte guardado en:", REPORT)
+rep.done()
 spark.stop()

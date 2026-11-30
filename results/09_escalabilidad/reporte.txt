@@ -1,0 +1,148 @@
+======================================================================
+ENTORNO DE MEDICIÓN
+Fecha: 2026-11-21 22:06:31 | Sistema: Linux-7.0.14-linuxkit-aarch64-with-glibc2.36 | Python 3.11.18
+CPU visibles por el contenedor: 10 | Memoria visible: 11.6 GB
+Workers vivos en el master: 3 | núcleos por worker: [2, 2, 2] | memoria por worker (MB): [2048, 2048, 2048]
+Límite de memoria para pandas/scikit-learn: 5.0 GB (se detienen y se registran como 'no entra' si lo superan)
+Repeticiones medidas (más 1 de calentamiento): {'w1': 3, 'w2': 2, 'w3': 3, 'w4': 2} | volúmenes: [1, 4, 8] | modo: COMPLETO
+
+======================================================================
+A) GENERACIÓN DE DATOS REPLICADOS (SINTÉTICOS; solo para medir escalabilidad)
+Registros base (x1): 9,793,390
+   x4: 39,173,560 filas -> /data/processed/bench/charts_x4.parquet (14 s)
+   x8: 78,347,120 filas -> /data/processed/bench/charts_x8.parquet (26 s)
+
+======================================================================
+B) PANDAS (W1 y W4) Y SCIKIT-LEARN (W3) EN UN SOLO NODO
+   pandas W1     rep 0 (calentamiento): ok 1.4 s | pico 1534 MB 
+   pandas W1     rep 1 : ok 1.1 s | pico 1489 MB 
+   pandas W1     rep 2 : ok 1.0 s | pico 1492 MB 
+   pandas W1     rep 3 : ok 1.0 s | pico 1490 MB 
+   pandas W4 x4  rep 0 (calentamiento): ok 9.6 s | pico 4906 MB 
+   pandas W4 x4  rep 1 : ok 7.5 s | pico 4508 MB 
+   pandas W4 x4  rep 2 : ok 7.4 s | pico 4911 MB 
+   pandas W4 x8  rep 0 (calentamiento): no_entra_memoria  | pico 5379 MB 
+   scikit-learn W3 con 2 hilos rep 0 (calentamiento): ok 1.6 s | pico 564 MB 
+   scikit-learn W3 con 2 hilos rep 1 : ok 1.5 s | pico 559 MB 
+   scikit-learn W3 con 2 hilos rep 2 : ok 1.5 s | pico 562 MB 
+   scikit-learn W3 con 2 hilos rep 3 : ok 1.5 s | pico 561 MB 
+   scikit-learn W3 con 4 hilos rep 0 (calentamiento): ok 1.0 s | pico 577 MB 
+   scikit-learn W3 con 4 hilos rep 1 : ok 1.0 s | pico 580 MB 
+   scikit-learn W3 con 4 hilos rep 2 : ok 1.0 s | pico 572 MB 
+   scikit-learn W3 con 4 hilos rep 3 : ok 1.0 s | pico 579 MB 
+   scikit-learn W3 con 6 hilos rep 0 (calentamiento): ok 0.9 s | pico 586 MB 
+   scikit-learn W3 con 6 hilos rep 1 : ok 1.0 s | pico 589 MB 
+   scikit-learn W3 con 6 hilos rep 2 : ok 1.0 s | pico 582 MB 
+   scikit-learn W3 con 6 hilos rep 3 : ok 1.0 s | pico 583 MB 
+
+======================================================================
+C) SPARK CON 1, 2 Y 3 WORKERS
+
+--- 1 worker(s): 2 núcleos | executors activos: 1 ---
+   W1     spark 2 núcleos rep 0 (calentamiento): 1.9 s
+   W1     spark 2 núcleos rep 1 : 0.9 s
+   W1     spark 2 núcleos rep 2 : 0.9 s
+   W1     spark 2 núcleos rep 3 : 0.8 s
+   W4 x4  spark 2 núcleos rep 0 (calentamiento): 7.8 s
+   W4 x4  spark 2 núcleos rep 1 : 7.0 s
+   W4 x4  spark 2 núcleos rep 2 : 7.1 s
+   W4 x8  spark 2 núcleos rep 0 (calentamiento): 17.1 s
+   W4 x8  spark 2 núcleos rep 1 : 17.2 s
+   W4 x8  spark 2 núcleos rep 2 : 18.1 s
+   W2     spark 2 núcleos rep 0 (calentamiento): 8.9 s
+   W2     spark 2 núcleos rep 1 : 7.5 s
+   W2     spark 2 núcleos rep 2 : 7.3 s
+   W3     spark 2 núcleos rep 0 (calentamiento): 13.0 s
+   W3     spark 2 núcleos rep 1 : 11.4 s
+   W3     spark 2 núcleos rep 2 : 11.3 s
+   W3     spark 2 núcleos rep 3 : 10.9 s
+
+--- 2 worker(s): 4 núcleos | executors activos: 2 ---
+   W1     spark 4 núcleos rep 0 (calentamiento): 2.1 s
+   W1     spark 4 núcleos rep 1 : 0.7 s
+   W1     spark 4 núcleos rep 2 : 0.5 s
+   W1     spark 4 núcleos rep 3 : 0.5 s
+   W4 x4  spark 4 núcleos rep 0 (calentamiento): 5.5 s
+   W4 x4  spark 4 núcleos rep 1 : 4.8 s
+   W4 x4  spark 4 núcleos rep 2 : 4.6 s
+   W4 x8  spark 4 núcleos rep 0 (calentamiento): 11.3 s
+   W4 x8  spark 4 núcleos rep 1 : 11.2 s
+   W4 x8  spark 4 núcleos rep 2 : 11.5 s
+   W2     spark 4 núcleos rep 0 (calentamiento): 6.0 s
+   W2     spark 4 núcleos rep 1 : 4.8 s
+   W2     spark 4 núcleos rep 2 : 4.6 s
+   W3     spark 4 núcleos rep 0 (calentamiento): 13.4 s
+   W3     spark 4 núcleos rep 1 : 11.2 s
+   W3     spark 4 núcleos rep 2 : 10.7 s
+   W3     spark 4 núcleos rep 3 : 10.8 s
+
+--- 3 worker(s): 6 núcleos | executors activos: 3 ---
+   W1     spark 6 núcleos rep 0 (calentamiento): 2.3 s
+   W1     spark 6 núcleos rep 1 : 0.5 s
+   W1     spark 6 núcleos rep 2 : 0.5 s
+   W1     spark 6 núcleos rep 3 : 0.5 s
+   W4 x4  spark 6 núcleos rep 0 (calentamiento): 5.1 s
+   W4 x4  spark 6 núcleos rep 1 : 5.0 s
+   W4 x4  spark 6 núcleos rep 2 : 4.4 s
+   W4 x8  spark 6 núcleos rep 0 (calentamiento): 11.4 s
+   W4 x8  spark 6 núcleos rep 1 : 11.4 s
+   W4 x8  spark 6 núcleos rep 2 : 11.3 s
+   W2     spark 6 núcleos rep 0 (calentamiento): 5.0 s
+   W2     spark 6 núcleos rep 1 : 3.9 s
+   W2     spark 6 núcleos rep 2 : 3.8 s
+   W3     spark 6 núcleos rep 0 (calentamiento): 14.1 s
+   W3     spark 6 núcleos rep 1 : 10.9 s
+   W3     spark 6 núcleos rep 2 : 10.5 s
+   W3     spark 6 núcleos rep 3 : 10.5 s
+
+======================================================================
+RESUMEN: ACELERACIÓN Y EFICIENCIA DE SPARK (mediana de las corridas medidas)
+carga  workers  nucleos  segundos  minimo  maximo  aceleracion  eficiencia
+   W1        1        2      0.90    0.82    0.91         1.00        1.00
+   W1        2        4      0.54    0.52    0.68         1.68        0.84
+   W1        3        6      0.55    0.50    0.55         1.64        0.55
+   W2        1        2      7.43    7.31    7.55         1.00        1.00
+   W2        2        4      4.70    4.59    4.81         1.58        0.79
+   W2        3        6      3.85    3.80    3.89         1.93        0.64
+   W3        1        2     11.26   10.86   11.37         1.00        1.00
+   W3        2        4     10.84   10.75   11.18         1.04        0.52
+   W3        3        6     10.52   10.45   10.86         1.07        0.36
+W4 x4        1        2      7.02    6.96    7.09         1.00        1.00
+W4 x4        2        4      4.72    4.61    4.83         1.49        0.74
+W4 x4        3        6      4.69    4.41    4.97         1.50        0.50
+W4 x8        1        2     17.65   17.22   18.08         1.00        1.00
+W4 x8        2        4     11.32   11.18   11.47         1.56        0.78
+W4 x8        3        6     11.33   11.26   11.40         1.56        0.52
+
+K1) Cargas que escalan bien con 3 workers (aceleración >= 1,8):
+   W1      aceleración 1.64  eficiencia 0.55  -> NO
+   W2      aceleración 1.93  eficiencia 0.64  -> SÍ
+   W3      aceleración 1.07  eficiencia 0.36  -> NO
+   W4 x4   aceleración 1.50  eficiencia 0.50  -> NO
+   W4 x8   aceleración 1.56  eficiencia 0.52  -> NO
+
+======================================================================
+COMPARACIÓN CON UN SOLO NODO (pandas / scikit-learn)
+carga  volumen  herramienta  nucleos           estado  segundos  pico_memoria_mb  spark_mejor_s  spark_nucleos
+   W1        1       pandas        1               ok      1.04           1492.0       0.537599              4
+   W3        1 scikit-learn        2               ok      1.50            562.0      10.519536              6
+   W3        1 scikit-learn        4               ok      1.04            580.0      10.519536              6
+   W3        1 scikit-learn        6               ok      0.97            589.0      10.519536              6
+W4 x4        4       pandas        1               ok      7.44           4911.0       4.691075              6
+W4 x8        8       pandas        1 no_entra_memoria       NaN           5379.0      11.324080              4
+
+K2) Volumen mayor (W4 x8): pandas no entra en el límite de memoria; Spark (mejor configuración) 11.3 s -> SE CUMPLE
+    W3 con 2 núcleos: scikit-learn 1.5 s frente a Spark 11.3 s (7.5 veces más lento Spark)
+    W3 con 4 núcleos: scikit-learn 1.0 s frente a Spark 10.8 s (10.4 veces más lento Spark)
+    W3 con 6 núcleos: scikit-learn 1.0 s frente a Spark 10.5 s (10.8 veces más lento Spark)
+
+======================================================================
+VEREDICTO (criterios fijados de antemano)
+  K1 escalan bien con 3 workers: ['W2']; no escalan bien: ['W1', 'W3', 'W4 x4', 'W4 x8']
+  K2 existe un volumen de cruce a favor de Spark en W4 x8: SÍ
+   figura guardada: /app/docs/informe/figuras/f09_aceleracion.png
+   figura guardada: /app/docs/informe/figuras/f09_tiempos_herramientas.png
+
+Datos replicados eliminados (/data/processed/bench); usar --conservar-datos para mantenerlos.
+
+Listo. Reporte guardado en: /app/results/09_escalabilidad/reporte.txt

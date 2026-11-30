@@ -1,0 +1,163 @@
+======================================================================
+H2) FILAS CON 'URI INVÁLIDA' DESCARTADAS EN EL SCRIPT 03
+Filas con uri no estándar: 13,610
+
+Patrones (primeros 28 caracteres de la uri):
+patron  count
+   N\A  13601
+     #      9
+
+Muestra:
+country       date  position uri title
+ Global 2018-06-09         1 N\A   N\A
+ Global 2018-06-09         2 N\A   N\A
+ Global 2018-06-09         3 N\A   N\A
+ Global 2018-06-09         4 N\A   N\A
+ Global 2018-06-09         5 N\A   N\A
+ Global 2018-06-09         6 N\A   N\A
+ Global 2018-06-09         7 N\A   N\A
+ Global 2018-06-09         8 N\A   N\A
+ Global 2018-06-09         9 N\A   N\A
+ Global 2018-06-09        10 N\A   N\A
+
+Por país (top 8) y posición promedio:
+    country  filas  pos_media
+    Ireland   1000      100.5
+     Taiwan   1000      100.5
+     Turkey   1000      100.5
+   Portugal   1000      100.5
+    Belgium    800      100.5
+      Italy    800      100.5
+   Colombia    800      100.5
+Netherlands    604      100.4
+
+======================================================================
+H1) DÍAS FALTANTES POR PAÍS (calendario completo = días distintos del archivo)
+Días en el calendario: 1401
+    country  dias_faltantes                                         primeras_faltantes
+     Taiwan               5 2017-03-23, 2017-09-02, 2018-01-07, 2019-03-22, 2019-05-24
+    Ireland               5 2017-01-22, 2017-11-23, 2017-12-21, 2018-07-13, 2018-08-03
+     Turkey               5 2017-04-02, 2018-01-28, 2018-06-30, 2018-07-15, 2019-04-07
+   Portugal               5 2017-03-03, 2017-09-24, 2018-09-23, 2018-12-14, 2019-12-24
+    Belgium               4             2017-11-29, 2018-12-19, 2019-03-05, 2019-10-05
+   Colombia               4             2017-03-22, 2019-12-29, 2020-01-24, 2020-10-13
+      Italy               4             2017-01-31, 2017-08-01, 2017-11-03, 2020-05-25
+     Canada               3                         2019-11-11, 2020-03-12, 2020-04-20
+   Malaysia               3                         2017-05-19, 2017-07-13, 2018-09-06
+     Mexico               3                         2019-05-07, 2019-07-06, 2020-08-15
+  Australia               3                         2017-02-10, 2018-05-02, 2020-08-16
+     Sweden               3                         2017-12-05, 2019-08-29, 2020-05-15
+Netherlands               3                         2018-09-18, 2019-01-01, 2020-07-24
+     France               3                         2017-11-01, 2020-08-03, 2020-08-20
+    Denmark               2                                     2017-12-22, 2018-04-17
+      Spain               2                                     2018-07-10, 2020-04-11
+Switzerland               2                                     2020-05-04, 2020-09-03
+    Germany               2                                     2018-09-02, 2020-08-15
+         UK               1                                                 2018-03-08
+  Argentina               1                                                 2017-09-16
+     Global               1                                                 2018-06-09
+  Indonesia               1                                                 2019-10-09
+ Costa Rica               1                                                 2020-08-19
+    Ecuador               1                                                 2019-11-10
+      Chile               1                                                 2017-04-27
+
+Fechas que faltan en más países:
+     fecha  count
+2020-08-15      2
+2018-04-17      1
+2019-11-11      1
+2020-10-13      1
+2017-07-13      1
+2017-01-31      1
+2018-12-19      1
+2018-07-10      1
+
+======================================================================
+EXACTITUD DEL PUNTAJE RECALCULADO POR PAÍS
+    country  pares  %_exactos  error_medio  dias_en_archivo
+     Turkey   3365       70.3         34.3             1396
+   Portugal   4589       75.9         25.2             1396
+    Ireland   5370       77.1         21.3             1396
+     Taiwan   7594       82.7         15.1             1396
+   Colombia   3216       71.2         36.1             1397
+      Italy   5219       74.4         22.1             1397
+    Belgium   6037       79.0         19.0             1397
+     Mexico   2833       69.3         41.3             1398
+  Australia   4034       72.4         28.2             1398
+   Malaysia   3902       73.3         29.3             1398
+     France   6449       77.3         18.1             1398
+     Canada   5635       77.6         19.7             1398
+Netherlands   6695       77.9         17.3             1398
+     Sweden   6969       79.4         16.5             1398
+    Denmark   5233       73.4         22.0             1399
+      Spain   4285       74.1         27.1             1399
+    Germany   6941       77.6         16.7             1399
+Switzerland   7685       79.9         15.1             1399
+    Ecuador   2660       66.9         44.2             1400
+  Argentina   3021       67.3         38.7             1400
+ Costa Rica   2975       69.2         39.2             1400
+  Indonesia   3069       70.3         37.2             1400
+      Chile   3499       73.1         33.4             1400
+     Global   5461       77.8         20.8             1400
+         UK   6539       80.3         17.6             1400
+       Peru   2698       68.4         43.4             1401
+New Zealand   3591       70.0         31.9             1401
+     Brazil   3318       70.3         35.4             1401
+Philippines   2806       70.6         41.4             1401
+  Singapore   3622       71.5         31.2             1401
+     Poland   5272       75.6         22.0             1401
+    Finland   6783       77.0         16.9             1401
+    Austria   6528       77.4         17.9             1401
+     Norway   6073       78.6         19.0             1401
+        USA   6645       79.5         17.2             1401
+
+Signo de las discrepancias:
+ Popularity>recalc  Popularity<recalc
+             41351                  0
+
+Correlación (días en archivo vs % exactos): -0.243
+
+======================================================================
+H3) PUNTAJE EFECTIVO ESTIMADO (mínimos cuadrados: Popularity ~ conteos por posición / tramo)
+
+Todos los países: 170,611 pares | R² = 0.999983
+  variable     estimado   esperado
+  n1            600.142    600.000
+  n2            437.398    437.800
+  n3            336.348    336.600
+  n4            256.393    256.100
+  n5            254.978    254.800
+  n6            253.995    253.500
+  n7            251.608    252.200
+  n8            251.154    250.900
+  n9            253.890    249.600
+  n10           271.512    248.300
+  S_11_20         1.021      1.000
+  S_21_30         0.994      1.000
+  S_31_50         1.003      1.000
+  S_51_75         0.855      0.850
+  S_76_100        0.848      0.850
+  S_101_150       0.802      0.800
+  S_151_200       0.799      0.800
+
+Solo países con calendario completo (1401 días; n=10): 47,336 pares | R² = 0.999984
+  variable     estimado   esperado
+  n1            600.273    600.000
+  n2            437.291    437.800
+  n3            336.265    336.600
+  n4            257.019    256.100
+  n5            254.573    254.800
+  n6            254.146    253.500
+  n7            251.191    252.200
+  n8            250.711    250.900
+  n9            252.873    249.600
+  n10           274.195    248.300
+  S_11_20         1.020      1.000
+  S_21_30         0.993      1.000
+  S_31_50         1.003      1.000
+  S_51_75         0.856      0.850
+  S_76_100        0.847      0.850
+  S_101_150       0.802      0.800
+  S_151_200       0.798      0.800
+
+Listo. Reporte guardado en: /app/outputs/resultados_04_diagnostico.txt

@@ -1,0 +1,90 @@
+======================================================================
+Archivo: /data/raw/Final database.csv
+Filas: 170,633   Columnas: 151
+Columnas: ['Country0', 'Uri', 'Popularity', 'Title', 'Artist', 'Album/Single', 'Genre', 'Artist_followers', 'Explicit', 'Album9', 'Release_date', 'Track_number', 'Tracks_in_album', 'danceability', 'energy', 'key', 'loudness', 'mode', 'speechiness', 'acoustics', 'instrumentalness', 'liveliness', 'valence', 'tempo', 'duration_ms', 'time_signature', 'Genre_new', 'Days_since_release', 'Released_after_2017', 'Explicit_false', 'Explicit_true', 'album31', 'compilation', 'single', 'bolero', 'boy band', 'country36', 'dance/electronic', 'else', 'funk', 'hip hop', 'house', 'indie', 'jazz', 'k-pop', 'latin', 'metal', 'opm', 'pop', 'r&b/soul', 'rap', 'reggae', 'reggaeton', 'rock', 'trap', 'syuzhet_norm', 'bing_norm', 'afinn_norm', 'nrc_norm', 'syuzhet', 'bing', 'afinn', 'nrc', 'anger', 'anticipation', 'disgust', 'fear', 'joy', 'sadness', 'surprise', 'trust', 'negative', 'positive', 'n_words', 'anger_norm', 'anticipation_norm', 'disgust_norm', 'fear_norm', 'joy_norm', 'sadness_norm', 'surprise_norm', 'trust_norm', 'negative_norm', 'positive_norm', 'anger_norm2', 'anticipation_norm2', 'disgust_norm2', 'fear_norm2', 'joy_norm2', 'sadness_norm2', 'surprise_norm2', 'trust_norm2', 'negative_norm2', 'positive_norm2', 'negative_bog_jr', 'positive_bog_jr', 'Bayes', 'Negative_Bayes', 'Neutral_Bayes', 'Positive_Bayes', 'LDA_Topic', 'Celebrate', 'Desire', 'Explore', 'Fun', 'Hope', 'Love', 'Nostalgia', 'Thug', 'bing_norm_negative', 'bing_norm_neutral', 'bing_norm_positive', 'Argentina', 'Australia', 'Austria', 'Belgium', 'Brazil', 'Canada', 'Chile', 'Colombia', 'Costa Rica', 'Denmark', 'Ecuador', 'Finland', 'France', 'Germany', 'Global', 'Indonesia', 'Ireland', 'Italy', 'Malaysia', 'Mexico', 'Netherlands', 'New Zealand', 'Norway', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Singapore', 'Spain', 'Sweden', 'Switzerland', 'Taiwan', 'Turkey', 'UK', 'USA', 'Popu_max', 'Top10_dummy', 'Top50_dummy', 'Cluster']
+
+======================================================================
+1) UNICIDAD
+Canciones únicas (URI): 62,420
+Títulos únicos: 47,045
+Filas completamente duplicadas: 0
+
+======================================================================
+2) VARIABLE OBJETIVO (Top50_dummy)
+Distribución global:
+ Top50_dummy  count
+         0.0 120335
+         1.0  50298
+
+Popularity - estadísticos:
+summary         Popularity
+  count             170633
+   mean  5417.616264145876
+ stddev 13115.854525897737
+    min                0.8
+    max 233766.89999999988
+
+======================================================================
+3) COBERTURA DE VARIABLES DE LETRA (% de filas con dato)
+
+======================================================================
+4) COLUMNAS CON MÁS NULOS
+  anger_norm2                      99,241  ( 58.2%)
+  anticipation_norm2               99,241  ( 58.2%)
+  disgust_norm2                    99,241  ( 58.2%)
+  fear_norm2                       99,241  ( 58.2%)
+  joy_norm2                        99,241  ( 58.2%)
+  sadness_norm2                    99,241  ( 58.2%)
+  surprise_norm2                   99,241  ( 58.2%)
+  trust_norm2                      99,241  ( 58.2%)
+  negative_norm2                   99,184  ( 58.1%)
+  positive_norm2                   99,184  ( 58.1%)
+  bing_norm                        98,767  ( 57.9%)
+  afinn_norm                       98,767  ( 57.9%)
+  nrc_norm                         98,767  ( 57.9%)
+  syuzhet                          98,767  ( 57.9%)
+  bing                             98,767  ( 57.9%)
+
+======================================================================
+5) PROMEDIO DE VARIABLES DE AUDIO: Top50 (1) vs resto (0)
+                           0           1
+Top50_dummy            0.000       1.000
+danceability           0.662       0.687
+energy                 0.642       0.644
+key                    5.272       5.271
+loudness              -6.626      -6.370
+mode                   0.572       0.544
+speechiness            0.121       0.131
+instrumentalness       0.017       0.010
+valence                0.489       0.501
+tempo                120.746     121.310
+duration_ms       208121.705  203073.907
+time_signature        97.290      10.472
+
+Top 12 géneros (Genre_new) por cantidad y tasa de Top50:
+       Genre_new  filas  tasa_top50
+             pop  60018       0.305
+         hip hop  35770       0.337
+             rap  13562       0.365
+           latin   9675       0.349
+            else   8771       0.150
+           indie   7339       0.243
+            rock   6336       0.165
+dance/electronic   5751       0.269
+           house   4713       0.272
+           k-pop   4526       0.236
+        r&b/soul   4510       0.311
+           metal   2364       0.130
+
+======================================================================
+6) BASELINE DE ML (solo audio) - split por canción
+Train: 137,622   Test: 33,011
+Positivos (train): 40,649   Negativos: 96,973   ratio neg/pos: 2.39
+
+modelo                         AUC   AUC-PR      F1    seg.
+LogisticRegression           0.577    0.336   0.566     4.7
+RandomForest(50 arboles)     0.590    0.355   0.557     5.5
+
+Referencia: AUC 0.5 = azar. Un AUC > 0.60 indica que hay señal en las variables de audio.
+
+Listo. Reporte guardado en: /app/outputs/resultados_02_final_db.txt

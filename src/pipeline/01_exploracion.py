@@ -1,33 +1,27 @@
-"""
-Script 1 - Exploración general de los archivos del dataset (PySpark)
+"""Etapa 01 - Exploración general de los archivos CSV (PySpark)
 
-Uso:
-    python src/01_explorar_archivos.py /data/raw
+Para cada CSV: tamaño, primeras líneas crudas, filas, esquema, nulos, valores distintos y rango de fechas.
 
-Donde ./data es la carpeta con los CSV descargados de Kaggle.
-Genera: outputs/resultados_01_exploracion.txt  (pegame su contenido en el chat)
+Uso:    python src/pipeline/01_exploracion.py [carpeta_con_csv]
+Salida: results/01_exploracion/reporte.txt
+Informe: Metodología (fuentes de datos) y Desarrollo (descripción del dataset).
 """
 import glob
 import os
 import sys
 import time
 
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
 
-DATA_DIR = sys.argv[1] if len(sys.argv) > 1 else "/data/raw"
-REPORT = "/app/outputs/resultados_01_exploracion.txt"
+from tpf import config
+from tpf.report import Report
+from tpf.spark_session import get_spark
 
-_f = open(REPORT, "w", encoding="utf-8")
+DATA_DIR = sys.argv[1] if len(sys.argv) > 1 else str(config.DATA_RAW)
+rep = Report("01_exploracion", "reporte.txt")
+out = rep.out
+show = rep.show
 
-
-def out(*args):
-    s = " ".join(str(a) for a in args)
-    print(s)
-    _f.write(s + "\n")
-    _f.flush()
-
-
-from common.spark_session import get_spark
 
 spark = get_spark("tpf-explorar")
 
@@ -89,5 +83,5 @@ for path in files:
             r = df.agg(F.min(F.col(f"`{c}`")).alias("min"), F.max(F.col(f"`{c}`")).alias("max")).collect()[0]
             out(f"\nRango de '{c}': {r['min']}  ->  {r['max']}")
 
-out("\nListo. Reporte guardado en:", os.path.abspath(REPORT))
+rep.done()
 spark.stop()
